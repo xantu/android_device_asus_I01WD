@@ -1,0 +1,16 @@
+type zs630kl_boot_attempts, domain, coredomain;
+type zs630kl_boot_attempts_exec, exec_type, file_type, system_file_type;
+type zs630kl_boot_attempts_data, file_type;
+
+userdebug_or_eng(`
+  init_daemon_domain(zs630kl_boot_attempts)
+  get_prop(zs630kl_boot_attempts, bootloader_prop)
+  set_prop(zs630kl_boot_attempts, powerctl_prop)
+  read_logd(zs630kl_boot_attempts)
+
+  allow zs630kl_boot_attempts metadata_file:dir search;
+  allow zs630kl_boot_attempts watchdog_metadata_file:dir rw_dir_perms;
+  type_transition zs630kl_boot_attempts watchdog_metadata_file:dir zs630kl_boot_attempts_data "zs630kl";
+  allow zs630kl_boot_attempts zs630kl_boot_attempts_data:dir { create rw_dir_perms };
+  allow zs630kl_boot_attempts zs630kl_boot_attempts_data:file create_file_perms;
+')

@@ -1,0 +1,2 @@
+/(system/)?system_ext/bin/zs630kl_boot_attempts    u:object_r:zs630kl_boot_attempts_exec:s0
+/metadata/watchdog/zs630kl(/.*)?                  u:object_r:zs630kl_boot_attempts_data:s0

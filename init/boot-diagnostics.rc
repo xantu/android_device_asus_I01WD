@@ -1,0 +1,36 @@
+on init
+    loglevel 7
+    wait /sys/class/misc/ion/dev 0.05
+    wait /dev/ion 0.05
+    wait /sys/class/qseecom/qseecom/dev 0.05
+    wait /dev/qseecom 0.05
+
+on late-fs
+    exec_start zs630kl_record_boot_attempt
+    start zs630kl_capture_boot_log
+    start zs630kl_boot_watchdog
+
+on property:sys.boot_completed=1
+    loglevel 6
+    setprop log.tag.sscrpcd I
+
+on property:init.svc.zygote=restarting
+    exec_start zs630kl_record_framework_restart
+
+service zs630kl_boot_watchdog /system_ext/bin/zs630kl_boot_attempts watch
+    disabled
+    oneshot
+
+service zs630kl_record_boot_attempt /system_ext/bin/zs630kl_boot_attempts record
+    disabled
+    oneshot
+    timeout_period 5
+
+service zs630kl_record_framework_restart /system_ext/bin/zs630kl_boot_attempts restart
+    disabled
+    oneshot
+    timeout_period 5
+
+service zs630kl_capture_boot_log /system_ext/bin/zs630kl_boot_attempts capture
+    disabled
+    oneshot
