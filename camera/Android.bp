@@ -1,0 +1,9 @@
+cc_binary {
+    name: "android.hardware.camera.provider@2.4-service_64.I01WD",
+    stem: "android.hardware.camera.provider@2.4-service_64.asus",
+    overrides: ["android.hardware.camera.provider@2.4-service_64"],
+    defaults: ["camera_service_defaults"],
+    compile_multilib: "64",
+    srcs: ["service.cpp"],
+    init_rc: ["android.hardware.camera.provider@2.4-service_64.I01WD.rc"],
+}

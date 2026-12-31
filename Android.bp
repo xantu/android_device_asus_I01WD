@@ -1,2 +1,20 @@
 soong_namespace {
 }
+
+cc_library_shared {
+    name: "libasus_camera_compat",
+    vendor: true,
+    compile_multilib: "both",
+    srcs: ["compat/legacy_camera.c"],
+    whole_static_libs: ["libc++demangle"],
+    shared_libs: ["libm"],
+}
+
+cc_test_host {
+    name: "asus_legacy_camera_compat_test",
+    srcs: [
+        "compat/legacy_camera.c",
+        "compat/legacy_camera_test.cpp",
+    ],
+    host_ldlibs: ["-lm"],
+}

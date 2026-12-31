@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="config_enableAuxCameras">true</bool>
+    <!-- 2/3 are the ultrawide pair. 4/5 duplicate the main sensor. -->
+    <string-array name="config_ignoredAuxCameraIds">
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+</resources>
