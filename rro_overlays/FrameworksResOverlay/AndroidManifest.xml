@@ -2,5 +2,5 @@
     package="android.frameworks.device.overlay"
     android:versionCode="1"
     android:versionName="1.0">
-    <overlay android:isStatic="true" android:priority="140" android:targetPackage="android"/>
+    <overlay android:isStatic="true" android:priority="141" android:targetPackage="android"/>
 </manifest>
