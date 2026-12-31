@@ -1,0 +1,7 @@
+# fastboot-info for lineage_I01WD
+version 1
+flash boot_b boot.img
+flash dtbo_b dtbo.img
+flash --apply-vbmeta vbmeta_b vbmeta.img
+flash system_b system.img
+flash vendor_b vendor.img

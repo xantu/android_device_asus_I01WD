@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<carrier_config_list>
+    <!-- Telekom DE: expose the controls, leaving provisioning and preferences intact. -->
+    <carrier_config cid="3" mcc="262" mnc="01">
+        <boolean name="carrier_volte_available_bool" value="true" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+</carrier_config_list>

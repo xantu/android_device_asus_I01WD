@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RGB notification and battery LEDs, adjustable pulse timing, battery light. -->
+    <integer name="config_deviceLightCapabilities">75</integer>
+    <integer name="config_defaultChargingControlMode">3</integer>
+    <integer name="config_chargingControlBatteryRechargeMargin">2</integer>
+    <!-- Volume rocker and ASUS Smart Key. Default to camera and recents. -->
+    <integer name="config_deviceHardwareKeys">72</integer>
+    <integer name="config_deviceHardwareWakeKeys">72</integer>
+    <integer name="config_pressOnAssistBehavior">6</integer>
+    <integer name="config_longPressOnAssistBehavior">2</integer>
+</resources>

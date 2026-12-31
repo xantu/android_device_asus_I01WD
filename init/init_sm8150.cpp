@@ -34,6 +34,7 @@
 #include <android-base/properties.h>
 #include <android-base/logging.h>
 #include "property_service.h"
+#include "vendor_init.h"
 #include <sys/resource.h>
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
@@ -73,61 +74,6 @@ void property_override_dual(char const prop[], char const system_prop[],
     property_override(system_prop, value);
 }
 
-void ro_prop_override(char const source[], char const prop[],
-    const std::string& value, bool product)
-{
-    std::string prop_name = "ro.";
-
-    if (product) prop_name += "product.";
-    if (source != nullptr) prop_name += source;
-    if (!product) prop_name += "build.";
-    prop_name += prop;
-
-    property_override(prop_name.c_str(), value);
-};
-
-static const char* RO_PROP_SOURCES[] = {
-    nullptr,
-    "bootimage.",
-    "odm.",
-    "odm_dlkm.",
-    "product.",
-    "system.",
-    "system_dlkm.",
-    "system_ext.",
-    "vendor.",
-    "vendor_dlkm.",
-};
-
-/* From Magisk@jni/magiskhide/hide_utils.c */
-static const char *snet_prop_key[] = {
-    "ro.boot.vbmeta.device_state",
-    "ro.boot.verifiedbootstate",
-    "ro.boot.flash.locked",
-    "ro.boot.veritymode",
-    "ro.boot.warranty_bit",
-    "ro.warranty_bit",
-    NULL
-};
-
- static const char *snet_prop_value[] = {
-    "locked",
-    "green",
-    "1",
-    "enforcing",
-    "0",
-    "0",
-    NULL
-};
-
- static void workaround_snet_properties() {
-
-     // Hide all sensitive props
-    for (int i = 0; snet_prop_key[i]; ++i) {
-        property_override(snet_prop_key[i], snet_prop_value[i]);
-    }
-}
-
 static void set_configs()
 {
     std::string variantValue;
@@ -155,10 +101,6 @@ static void set_fingerprint()
     std::string fingerprint;
     std::string name;
     std::string variant;
-    std::ostringstream desc;
-    std::string description;
-    std::ostringstream disp;
-    std::string display_id;
 
     LOG(INFO) << "Starting custom init";
 
@@ -180,13 +122,6 @@ static void set_fingerprint()
     build_id = "RKQ1.200710.002";
     build_number = "18.0610.2106.156-0";
 
-    // Create the correct stock props based on the above values
-    desc << name << "-user 11 " << build_id << " " << build_number << " release-keys";
-    description = desc.str();
-
-    disp << build_id << ".WW_Phone-" << build_number;
-    display_id = disp.str();
-
     fp << "asus/" << name << "/ASUS_I01WD:11/" << build_id << "/" << build_number << ":user/release-keys";
     fingerprint = fp.str();
 
@@ -203,30 +138,14 @@ static void set_fingerprint()
     // These properties are the same for all variants
     property_override("ro.build.asus.number", build_number);
     property_override("ro.build.asus.version", build_asus);
-    property_override("ro.build.description", description);
-    property_override("ro.build.display.id", display_id);
-    property_override("ro.product.name", name);
     property_override("ro.vendor.asus.build.fp", fingerprint);
-
-    for (const auto& source : RO_PROP_SOURCES) {
-        ro_prop_override(source, "brand", "asus", true);
-        ro_prop_override(source, "device", "ASUS_I01WD", true);
-        ro_prop_override(source, "manufacturer", "asus", true);
-        ro_prop_override(source, "model", "ASUS_I01WD", true);
-        ro_prop_override(source, "name", name, true);
-
-        ro_prop_override(source, "fingerprint", fingerprint, false);
-    }
-}
-
-void vendor_load_properties()
-{
-    // SafetyNet workaround
-    property_override("ro.boot.verifiedbootstate", "green");
-    workaround_snet_properties();
-    set_configs();
-    set_fingerprint();
 }
 
 } //init
 } //android
+
+void vendor_load_properties()
+{
+    android::init::set_configs();
+    android::init::set_fingerprint();
+}

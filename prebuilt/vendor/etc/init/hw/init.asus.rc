@@ -270,7 +270,6 @@ on early-boot
     start googlekey_config
 
 on boot
-	insmod /vendor/lib/modules/texfat.ko
     setprop persist.google.assistant.enable 1
     setprop ro.boot.id.rf_2 ${ro.boot.id.rf}
     setprop ro.boot.id.stage_2 ${ro.boot.id.stage}

@@ -2,4 +2,5 @@
 genfscon sysfs /module/stmvl53l1/parameters/netlink_protocol_type                                               u:object_r:sysfs_stmvl53l1_type:s0
 
 # Wakeup
+genfscon proc /driver/dclick                                                                                    u:object_r:vendor_proc_dclick:s0
 genfscon sysfs /devices/virtual/diag/diag/wakeup5                                                               u:object_r:sysfs_wakeup:s0
