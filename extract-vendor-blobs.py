@@ -3,10 +3,8 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
-# Extracts the vendor-partition blobs listed in proprietary-files-vendor.txt
-# into vendor/asus/I01WD-blobs. Use ASUS WW-18.0610.2106.156 vendor
-# unpacked by the port's extract-stock.py:
-#   ./extract-vendor-blobs.py /path/to/root   (containing vendor/)
+# Extracts system and vendor blobs from ASUS WW-18.0610.2106.156,
+# unpacked by the port's extract-stock.py, into vendor/asus/I01WD-blobs.
 #
 
 import os
@@ -93,6 +91,7 @@ module = ExtractUtilsModule(
 )
 
 module.add_proprietary_file('proprietary-files-vendor.txt')
+module.add_proprietary_file('proprietary-files-stock-system.txt')
 
 if __name__ == '__main__':
     # Generate in a fresh directory without changing the makefile namespace.
